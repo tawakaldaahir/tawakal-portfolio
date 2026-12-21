@@ -15,7 +15,7 @@ export default function Projects() {
             <p className="mt-3 text-sm leading-6">{p.description.en}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {p.tech.map((t) => (
-                <li key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs">{t}</li>
+                <li key={t} className="rounded-full border border-line px-3 py-1 text-xs">{t}</li>
               ))}
             </ul>
             {p.github && (

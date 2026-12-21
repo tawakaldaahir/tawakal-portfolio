@@ -10,7 +10,7 @@ export default function Skills() {
             <h3 className="font-semibold text-heading">{group.en}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <li key={item} className="rounded-full border border-white/15 px-3 py-1 text-sm">
+                <li key={item} className="rounded-full border border-line px-3 py-1 text-sm">
                   {item}
                 </li>
               ))}

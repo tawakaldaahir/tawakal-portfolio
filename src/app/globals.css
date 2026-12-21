@@ -30,3 +30,16 @@ body {
   background: var(--bg);
   color: var(--text);
 }
+html.light {
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --heading: #0F172A;
+  --button: #0F766E;
+  --on-button: #FFFFFF;
+  --indicator: #C2410C;
+  --text: #334155;
+}
+
+:root { --line: rgb(255 255 255 / 0.15); }
+html.light { --line: rgb(15 23 42 / 0.15); }
+@theme inline { --color-line: var(--line); }
