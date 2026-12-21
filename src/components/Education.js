@@ -1,7 +1,11 @@
+"use client";
+
+import { useLang } from "@/hooks/useLang";
 import { content } from "@/config/content";
 
 export default function Education() {
-  const t = content.en.education;
+  const { lang } = useLang();
+  const t = content[lang].education;
 
   return (
     <section id="education" className="mx-auto max-w-6xl px-5 py-20">

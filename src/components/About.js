@@ -1,8 +1,12 @@
+"use client";
+
+import { useLang } from "@/hooks/useLang";
 import Image from "next/image";
 import { content } from "@/config/content";
 
 export default function About() {
-  const t = content.en.about;
+  const { lang } = useLang();
+  const t = content[lang].about;
 
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-20">
