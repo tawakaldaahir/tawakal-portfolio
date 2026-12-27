@@ -5,7 +5,7 @@ import { ui } from "@/config/ui";
 import Image from "next/image";
 import { ArrowRight, Mail } from "lucide-react";
 
-export default function Hero() {
+export default function Hero({ profile }) {
   const { lang } = useLang();
   const t = ui[lang];
   return (
@@ -16,7 +16,7 @@ export default function Hero() {
           {t.badge}
         </p>
         <h1 className="text-4xl font-bold text-heading md:text-6xl">Tawakal Dahir Isse</h1>
-        <p className="mt-4 text-xl">{t.role}</p>
+        <p className="mt-4 text-xl">{(lang === "so" && profile?.headline_so) || profile?.headline_en || t.role}</p>
         <p className="mt-4 max-w-md opacity-80">
           {t.intro}
         </p>

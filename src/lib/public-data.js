@@ -66,3 +66,25 @@ export async function getCertificates() {
   if (error) throw new Error("Could not load certificates");
   return data;
 }
+
+export async function getProfile() {
+  "use cache";
+  cacheTag("portfolio");
+  cacheLife("minutes");
+
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: false } }
+  );
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("headline_en, headline_so, bio_en, bio_so, interests_en, interests_so, objective_en, objective_so")
+    .eq("is_published", true)
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw new Error("Could not load profile");
+  return data;
+}
