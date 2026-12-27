@@ -45,3 +45,24 @@ export async function getSkills() {
   if (error) throw new Error("Could not load skills");
   return data;
 }
+
+export async function getCertificates() {
+  "use cache";
+  cacheTag("portfolio");
+  cacheLife("minutes");
+
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: false } }
+  );
+
+  const { data, error } = await supabase
+    .from("certificates")
+    .select("id, name, issuer, issue_date, credential_id, verification_url, file_path, description_en, description_so")
+    .eq("is_published", true)
+    .order("issue_date", { ascending: false });
+
+  if (error) throw new Error("Could not load certificates");
+  return data;
+}
