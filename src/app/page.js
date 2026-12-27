@@ -16,7 +16,7 @@ export default async function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero profile={profile} />
         <About profile={profile} />
         <Education profile={profile} />
