@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -43,7 +43,7 @@ export async function saveProject(prev, formData) {
     : await supabase.from("projects").insert(row);
   if (error) return { error: "Could not save. Check your permissions." };
 
-  revalidatePath("/");
+  updateTag("portfolio");
   revalidatePath("/admin/projects");
   redirect("/admin/projects");
 }
@@ -53,13 +53,13 @@ export async function setPublished(formData) {
   await supabase.from("projects")
     .update({ is_published: formData.get("publish") === "true" })
     .eq("id", String(formData.get("id")));
-  revalidatePath("/");
+  updateTag("portfolio");
   revalidatePath("/admin/projects");
 }
 
 export async function deleteProject(formData) {
   const supabase = await createClient();
   await supabase.from("projects").delete().eq("id", String(formData.get("id")));
-  revalidatePath("/");
+  updateTag("portfolio");
   revalidatePath("/admin/projects");
 }

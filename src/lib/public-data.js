@@ -1,0 +1,24 @@
+import { createClient } from "@supabase/supabase-js";
+import { cacheLife, cacheTag } from "next/cache";
+
+export async function getProjects() {
+  "use cache";
+  cacheTag("portfolio");
+  cacheLife("minutes");
+
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: false } }
+  );
+
+  const { data, error } = await supabase
+    .from("projects")
+    .select("id, title_en, title_so, description_en, description_so, technologies, github_url, status")
+    .eq("is_published", true)
+    .order("sort_order")
+    .order("created_at");
+
+  if (error) throw new Error("Could not load projects");
+  return data;
+}

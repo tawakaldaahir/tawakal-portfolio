@@ -7,7 +7,7 @@ export const ui = {
     intro: "I focus on network security and blue team defense.",
     viewProjects: "View Projects", contactMe: "Contact Me",
     skills: "Technical Skills", verify: "Verify", top: "Back to top",
-    status: { Completed: "Completed", "In Progress": "In Progress" },
+    status: { completed: "Completed", in_progress: "In Progress" },
   },
   so: {
     work: "Shaqo",
@@ -17,6 +17,6 @@ export const ui = {
     intro: "Waxaan diiradda saaraa network security iyo difaaca blue team.",
     viewProjects: "Arag Mashaariicda", contactMe: "Ila Soo Xiriir",
     skills: "Xirfadaha Farsamada", verify: "Xaqiiji", top: "Ku noqo kore",
-    status: { Completed: "Dhammaystiran", "In Progress": "Wali Socda" },
+    status: { completed: "Dhammaystiran", in_progress: "Wali Socda" },
   },
 };
