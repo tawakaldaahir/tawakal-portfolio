@@ -1,7 +1,7 @@
-export const skills = [
-  { en: "Computer Networking", so: "Networking-ga Computer-ka", items: ["Cisco Packet Tracer", "EVE-NG"] },
-  { en: "Network Security", so: "Amniga Network-ga", items: ["pfSense", "Suricata"] },
-  { en: "Cybersecurity", so: "Amniga Cyber-ka", items: ["Kali Linux"] },
-  { en: "Security Operations", so: "Hawlgallada Amniga", items: ["Wazuh"] },
-  { en: "Tools and Technologies", so: "Tools iyo Technologies", items: ["VMware", "Windows Server", "AWS Cloud"] },
+export const categories = [
+  { key: "networking", en: "Computer Networking", so: "Networking-ga Computer-ka" },
+  { key: "network_security", en: "Network Security", so: "Amniga Network-ga" },
+  { key: "cybersecurity", en: "Cybersecurity", so: "Amniga Cyber-ka" },
+  { key: "security_operations", en: "Security Operations", so: "Hawlgallada Amniga" },
+  { key: "tools", en: "Tools and Technologies", so: "Tools iyo Technologies" },
 ];

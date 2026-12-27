@@ -4,7 +4,7 @@ import About from "@/components/About";
 import Education from "@/components/Education";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import { getProjects } from "@/lib/public-data";
+import { getProjects, getSkills } from "@/lib/public-data";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -12,7 +12,7 @@ import Effects from "@/components/Effects";
 import BackToTop from "@/components/BackToTop";
 
 export default async function Home() {
-  const projects = await getProjects();
+  const [projects, skills] = await Promise.all([getProjects(), getSkills()]);
   return (
     <>
       <Navbar />
@@ -20,7 +20,7 @@ export default async function Home() {
         <Hero />
         <About />
         <Education />
-        <Skills />
+        <Skills skills={skills} />
         <Projects projects={projects} />
         <Certifications />
         <Contact />

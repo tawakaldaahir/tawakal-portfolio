@@ -30,7 +30,7 @@ async function Gate({ children }) {
     <div className="mx-auto max-w-6xl px-5 py-6">
       <header className="flex items-center justify-between border-b border-line pb-4">
         <p className="font-semibold text-heading">Admin · <span className="text-sm font-normal">{admin.role}</span></p>
-        <nav className="flex gap-4 text-sm"><a href="/admin/dashboard">Dashboard</a><a href="/admin/projects">Projects</a></nav>
+        <nav className="flex gap-4 text-sm"><a href="/admin/dashboard">Dashboard</a><a href="/admin/projects">Projects</a><a href="/admin/skills">Skills</a></nav>
         {logoutForm}
       </header>
       {children}

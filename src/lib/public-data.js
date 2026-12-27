@@ -23,3 +23,25 @@ export async function getProjects() {
   if (error) throw new Error("Could not load projects");
   return data;
 }
+
+export async function getSkills() {
+  "use cache";
+  cacheTag("portfolio");
+  cacheLife("minutes");
+
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: false } }
+  );
+
+  const { data, error } = await supabase
+    .from("skills")
+    .select("id, category, name")
+    .eq("is_published", true)
+    .order("sort_order")
+    .order("created_at");
+
+  if (error) throw new Error("Could not load skills");
+  return data;
+}
