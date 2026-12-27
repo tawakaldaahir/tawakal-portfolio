@@ -63,3 +63,9 @@ export async function deleteProject(formData) {
   updateTag("portfolio");
   revalidatePath("/admin/projects");
 }
+
+export async function refreshPublic() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) updateTag("portfolio");
+}

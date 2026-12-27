@@ -14,10 +14,11 @@ export async function getProjects() {
 
   const { data, error } = await supabase
     .from("projects")
-    .select("id, title_en, title_so, description_en, description_so, technologies, github_url, status")
+    .select("id, title_en, title_so, description_en, description_so, technologies, github_url, status, project_media(storage_path, sort_order)")
     .eq("is_published", true)
     .order("sort_order")
-    .order("created_at");
+    .order("created_at")
+    .order("sort_order", { referencedTable: "project_media" });
 
   if (error) throw new Error("Could not load projects");
   return data;

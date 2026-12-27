@@ -3,6 +3,8 @@
 import { useLang } from "@/hooks/useLang";
 import { ui } from "@/config/ui";
 
+const mediaBase = process.env.NEXT_PUBLIC_SUPABASE_URL + "/storage/v1/object/public/portfolio/";
+
 export default function Projects({ projects }) {
   const { lang } = useLang();
   const t = ui[lang];
@@ -18,6 +20,16 @@ export default function Projects({ projects }) {
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
           <article key={p.id} className="card flex flex-col">
+            {p.project_media?.length > 0 && (
+              <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto p-1">
+                {p.project_media.map((m) => (
+                  <a key={m.storage_path} href={mediaBase + m.storage_path} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={mediaBase + m.storage_path} alt={p.title_en + " screenshot"} loading="lazy" className="h-28 w-44 rounded-lg object-cover" />
+                  </a>
+                ))}
+              </div>
+            )}
             <p className="flex items-center gap-2 text-xs">
               <span className={`h-2 w-2 rounded-full ${p.status === "completed" ? "bg-indicator" : "bg-yellow-400"}`} />
               {t.status[p.status]}
