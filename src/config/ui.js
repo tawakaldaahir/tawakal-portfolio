@@ -1,5 +1,6 @@
 export const ui = {
   en: {
+    work: "Work",
     nav: ["About", "Education", "Skills", "Projects", "Certifications", "Contact"],
     badge: "Aspiring SOC Analyst",
     role: "Computer Networks & Cybersecurity Graduate",
@@ -9,6 +10,7 @@ export const ui = {
     status: { Completed: "Completed", "In Progress": "In Progress" },
   },
   so: {
+    work: "Shaqo",
     nav: ["Igu Saabsan", "Waxbarasho", "Xirfadaha", "Mashaariicda", "Shahaadooyinka", "La Xiriir"],
     badge: "Hadafkayga: SOC Analyst",
     role: "Qalin-jabiye Computer Networks & Cybersecurity",

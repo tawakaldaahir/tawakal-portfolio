@@ -17,11 +17,11 @@ export default function About() {
         <div>
           <p className="max-w-2xl leading-7">{t.bio}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl bg-card p-5">
+            <div className="card">
               <h3 className="font-semibold text-heading">{t.interestsTitle}</h3>
               <p className="mt-2 text-sm">{t.interests}</p>
             </div>
-            <div className="rounded-xl bg-card p-5">
+            <div className="card">
               <h3 className="font-semibold text-heading">{t.goalTitle}</h3>
               <p className="mt-2 text-sm">{t.goal}</p>
             </div>

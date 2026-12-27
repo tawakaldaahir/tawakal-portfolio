@@ -12,7 +12,7 @@ export default function Projects() {
       <h2 className="text-3xl font-bold text-heading">{t.nav[3]}</h2>
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
-          <article key={p.title} className="flex flex-col rounded-xl bg-card p-5 transition hover:-translate-y-1">
+          <article key={p.title} className="flex flex-col card">
             <p className="flex items-center gap-2 text-xs">
               <span className={`h-2 w-2 rounded-full ${p.status === "Completed" ? "bg-indicator" : "bg-yellow-400"}`} />
               {t.status[p.status]}

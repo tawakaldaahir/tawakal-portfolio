@@ -7,6 +7,8 @@ import Projects from "@/components/Projects";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Effects from "@/components/Effects";
+import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
@@ -22,6 +24,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Effects />
+      <BackToTop />
     </>
   );
 }

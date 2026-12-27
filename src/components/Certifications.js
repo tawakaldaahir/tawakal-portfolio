@@ -12,7 +12,7 @@ export default function Certifications() {
       <h2 className="text-3xl font-bold text-heading">{t.nav[4]}</h2>
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {certificates.map((c) => (
-          <article key={c.name} className="rounded-xl bg-card p-5">
+          <article key={c.name} className="card">
             <p className="text-sm text-indicator">{c.date}</p>
             <h3 className="mt-2 font-semibold text-heading">{c.name}</h3>
             <p className="mt-1 text-sm">{c.issuer}</p>

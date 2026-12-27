@@ -21,7 +21,7 @@ export default function Contact() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {links.map(({ label, href, Icon }) => (
           <a key={href} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-            className="flex items-center gap-3 break-all rounded-xl bg-card p-5 hover:text-heading">
+            className="flex items-center gap-3 break-all card hover:text-heading">
             <Icon size={20} className="shrink-0" /> {label}
           </a>
         ))}

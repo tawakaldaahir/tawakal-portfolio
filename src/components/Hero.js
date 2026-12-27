@@ -21,10 +21,10 @@ export default function Hero() {
           {t.intro}
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <a href="#projects" className="flex items-center gap-2 rounded-lg bg-button px-5 py-3 font-medium text-on-button hover:opacity-90">
+          <a data-magnetic href="#projects" className="flex items-center gap-2 rounded-lg bg-button px-5 py-3 font-medium text-on-button hover:opacity-90">
             {t.viewProjects} <ArrowRight size={18} />
           </a>
-          <a href="#contact" className="flex items-center gap-2 rounded-lg border border-button px-5 py-3 font-medium text-button hover:bg-card">
+          <a data-magnetic href="#contact" className="flex items-center gap-2 rounded-lg border border-button px-5 py-3 font-medium text-button hover:bg-card">
             {t.contactMe} <Mail size={18} />
           </a>
         </div>
