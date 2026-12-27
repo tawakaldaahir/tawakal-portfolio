@@ -80,7 +80,7 @@ export async function getProfile() {
 
   const { data, error } = await supabase
     .from("profiles")
-    .select("headline_en, headline_so, bio_en, bio_so, interests_en, interests_so, objective_en, objective_so")
+    .select("headline_en, headline_so, bio_en, bio_so, interests_en, interests_so, objective_en, objective_so, education")
     .eq("is_published", true)
     .limit(1)
     .maybeSingle();

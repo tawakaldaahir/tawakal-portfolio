@@ -19,7 +19,7 @@ export default async function Home() {
       <main>
         <Hero profile={profile} />
         <About profile={profile} />
-        <Education />
+        <Education profile={profile} />
         <Skills skills={skills} />
         <Projects projects={projects} />
         <Certifications certificates={certificates} />
